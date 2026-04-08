@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - SAKE</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="telaLogin" class="tela-login">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-lock"></i>
+                <h2>Área Restrita</h2>
+            </div>
+            <p class="login-subtitulo">Painel de Controle - SAKE</p>
+
+            <form onsubmit="fazerLogin(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="usuario" placeholder="Usuário" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                    <button type="button" class="toggle-senha" onclick="toggleSenha()">
+                        <i class="fas fa-eye" id="iconeSenha"></i>
+                    </button>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </form>
+
+            <p id="mensagemErro" class="mensagem-erro"></p>
+
+            <div class="login-info">
+                <p><strong>Demo:</strong> admin / 123456</p>
+            </div>
+
+            <a href="index.html" class="btn-voltar-site">
+                <i class="fas fa-arrow-left"></i> Voltar para o Site
+            </a>
+        </div>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO -->
+    <div id="painelAdmin" class="painel-admin" style="display: none;">
+
+        <header class="admin-header">
+            <div class="admin-logo">
+                <i class="fas fa-cog"></i>
+                <h1>Painel Administrativo - SAKE</h1>
+            </div>
+            <div class="admin-usuario">
+                <span><i class="fas fa-user-circle"></i> Administrador</span>
+                <button onclick="fazerLogout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <div class="admin-container">
+            <nav class="admin-menu">
+                <a href="#adicionais" class="menu-item active" onclick="mostrarSecao('adicionais')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Adicionais</span>
+                </a>
+                <a href="#sabores" class="menu-item" onclick="mostrarSecao('sabores')">
+                    <i class="fas fa-wine-bottle"></i>
+                    <span>Sabores Refri</span>
+                </a>
+                <a href="#hamburgueres" class="menu-item" onclick="mostrarSecao('hamburgueres')">
+                    <i class="fas fa-hamburger"></i>
+                    <span>Hambúrgueres</span>
+                </a>
+                <a href="#taxas" class="menu-item" onclick="mostrarSecao('taxas')">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Taxas de Entrega</span>
+                </a>
+                <a href="#config" class="menu-item" onclick="mostrarSecao('config')">
+                    <i class="fas fa-cogs"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+
+            <main class="admin-content">
+
+                <!-- SEÇÃO ADICIONAIS -->
+                <section id="secaoAdicionais" class="secao-admin">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-plus-circle"></i> Gerenciar Adicionais</h2>
+                        <p>Adicione, edite ou remova adicionais dos hambúrgueres</p>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-plus"></i> Novo Adicional</h3>
+                        <form onsubmit="adicionarAdicional(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome do Adicional</label>
+                                    <input type="text" id="nomeAdicional" placeholder="Ex: Carne Extra" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preço (R$)</label>
+                                    <input type="number" id="precoAdicional" placeholder="5.00" step="0.01" min="0"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-lista">
+                        <h3><i class="fas fa-list"></i> Adicionais Cadastrados</h3>
+                        <div id="listaAdicionaisAdmin" class="lista-itens"></div>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO SABORES -->
+                <section id="secaoSabores" class="secao-admin" style="display: none;">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-wine-bottle"></i> Gerenciar Sabores de Refrigerante</h2>
+                        <p>Adicione, edite ou remova sabores disponíveis para os clientes escolherem</p>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-plus"></i> Novo Sabor</h3>
+                        <form onsubmit="adicionarSabor(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome do Sabor</label>
+                                    <input type="text" id="nomeSabor" placeholder="Ex: Coca-Cola, Guaraná..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Acréscimo de Preço (R$)</label>
+                                    <input type="number" id="precoSabor" placeholder="0.00" step="0.01" min="0"
+                                        value="0">
+                                </div>
+                            </div>
+                            <small style="color: #666; display: block; margin-bottom: 15px;">
+                                <i class="fas fa-info-circle"></i> Deixe o acréscimo como 0,00 se o sabor não alterar o
+                                preço base
+                            </small>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-plus"></i> Adicionar Sabor
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-lista">
+                        <h3><i class="fas fa-list"></i> Sabores Cadastrados</h3>
+                        <div id="listaSaboresAdmin" class="lista-itens"></div>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO HAMBURGUERES -->
+                <section id="secaoHamburgueres" class="secao-admin" style="display: none;">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-hamburger"></i> Gerenciar Hambúrgueres</h2>
+                        <p>Altere os preços dos hambúrgueres do cardápio</p>
+                    </div>
+
+                    <div class="card-lista">
+                        <h3><i class="fas fa-edit"></i> Preços dos Hambúrgueres</h3>
+                        <div id="listaHamburgueresAdmin" class="lista-itens"></div>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO TAXAS DE ENTREGA -->
+                <section id="secaoTaxas" class="secao-admin" style="display: none;">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-map-marker-alt"></i> Gerenciar Taxas de Entrega</h2>
+                        <p>Adicione, edite ou remova bairros e suas taxas</p>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-plus"></i> Novo Bairro</h3>
+                        <form onsubmit="adicionarBairro(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome do Bairro</label>
+                                    <input type="text" id="nomeBairro" placeholder="Ex: Centro" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Taxa de Entrega (R$)</label>
+                                    <input type="number" id="taxaBairro" placeholder="5.00" step="0.01" min="0"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-plus"></i> Adicionar Bairro
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-lista">
+                        <h3><i class="fas fa-list"></i> Bairros e Taxas Cadastrados</h3>
+                        <div id="listaBairrosAdmin" class="lista-itens"></div>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO CONFIGURAÇÕES -->
+                <section id="secaoConfig" class="secao-admin" style="display: none;">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-cogs"></i> Configurações</h2>
+                        <p>Configurações do sistema</p>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-clock"></i> Horário de Funcionamento</h3>
+                        <form onsubmit="salvarHorario(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Abertura</label>
+                                    <input type="time" id="horaAbertura" value="18:00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Fechamento</label>
+                                    <input type="time" id="horaFechamento" value="23:00">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-save"></i> Salvar Horário
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-phone"></i> WhatsApp do Estabelecimento</h3>
+                        <form onsubmit="salvarWhatsApp(event)">
+                            <div class="form-group">
+                                <label>Número do WhatsApp</label>
+                                <input type="tel" id="numeroWhatsApp" placeholder="5586998233667" required>
+                                <small>Formato: 55 + DDD + Número (sem espaços)</small>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-save"></i> Salvar WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    <script type="module">
+        // ============================================
+        // PAINEL ADMIN SAKE - COM FIREBASE
+        // ============================================
+
+        import { db, collection, doc, getDocs, setDoc, deleteDoc, onSnapshot } from './firebase-config.js';
+
+        // DADOS DE LOGIN
+        const USUARIO_PADRAO = 'admin';
+        const SENHA_PADRAO = '123456';
+
+        // Arrays locais
+        let adicionais = [];
+        let sabores = [];
+        let hamburgueres = [];
+        let bairros = [];
+        let config = {};
+
+        // ============================================
+        // LOGIN
+        // ============================================
+        function fazerLogin(event) {
+            event.preventDefault();
+            const usuario = document.getElementById('usuario').value;
+            const senha = document.getElementById('senha').value;
+
+            if (usuario === USUARIO_PADRAO && senha === SENHA_PADRAO) {
+                document.getElementById('telaLogin').style.display = 'none';
+                document.getElementById('painelAdmin').style.display = 'block';
+
+                iniciarSyncAdmin();
+            } else {
+                document.getElementById('mensagemErro').textContent = 'Usuário ou senha incorretos!';
+            }
+        }
+
+        function fazerLogout() {
+            document.getElementById('telaLogin').style.display = 'flex';
+            document.getElementById('painelAdmin').style.display = 'none';
+            document.getElementById('usuario').value = '';
+            document.getElementById('senha').value = '';
+        }
+
+        function toggleSenha() {
+            const input = document.getElementById('senha');
+            const icone = document.getElementById('iconeSenha');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icone.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icone.className = 'fas fa-eye';
+            }
+        }
+
+        // ============================================
+        // SINCRONIZAÇÃO COM FIREBASE (ADMIN)
+        // ============================================
+        function iniciarSyncAdmin() {
+            // Escutar Adicionais
+            onSnapshot(collection(db, "adicionais"), (snapshot) => {
+                adicionais = [];
+                snapshot.forEach(doc => adicionais.push({ id: doc.id, ...doc.data() }));
+                carregarAdicionais();
+            });
+
+            // Escutar Sabores
+            onSnapshot(collection(db, "sabores"), (snapshot) => {
+                sabores = [];
+                snapshot.forEach(doc => sabores.push({ id: doc.id, ...doc.data() }));
+                carregarSabores();
+            });
+
+            // Escutar Hambúrgueres
+            onSnapshot(collection(db, "hamburgueres"), (snapshot) => {
+                hamburgueres = [];
+                snapshot.forEach(doc => hamburgueres.push({ id: doc.id, ...doc.data() }));
+                carregarHamburgueres();
+            });
+
+            // Escutar Bairros
+            onSnapshot(collection(db, "bairros"), (snapshot) => {
+                bairros = [];
+                snapshot.forEach(doc => bairros.push({ id: doc.id, ...doc.data() }));
+                carregarBairros();
+            });
+
+            // Escutar Configurações
+            onSnapshot(doc(db, "config", "geral"), (docSnap) => {
+                if (docSnap.exists()) {
+                    config = docSnap.data();
+                    document.getElementById('horaAbertura').value = config.horarioAbertura || '18:00';
+                    document.getElementById('horaFechamento').value = config.horarioFechamento || '23:00';
+                    document.getElementById('numeroWhatsApp').value = config.whatsapp || '';
+                }
+            });
+        }
+
+        // ============================================
+        // FUNÇÕES FIREBASE
+        // ============================================
+        async function salvarDocumento(colecao, id, dados) {
+            try {
+                await setDoc(doc(db, colecao, id), dados);
+                return true;
+            } catch (error) {
+                console.error("Erro ao salvar:", error);
+                alert("Erro ao salvar: " + error.message);
+                return false;
+            }
+        }
+
+        async function deletarDocumento(colecao, id) {
+            try {
+                await deleteDoc(doc(db, colecao, id));
+                return true;
+            } catch (error) {
+                console.error("Erro ao deletar:", error);
+                alert("Erro ao deletar: " + error.message);
+                return false;
+            }
+        }
+
+        // ============================================
+        // ADICIONAIS
+        // ============================================
+        function carregarAdicionais() {
+            const lista = document.getElementById('listaAdicionaisAdmin');
+            lista.innerHTML = '';
+
+            adicionais.forEach(adicional => {
+                const item = document.createElement('div');
+                item.className = 'item-adicional';
+                item.innerHTML = `
+            <div class="item-info">
+                <strong>${adicional.nome}</strong>
+                <span>R$ ${Number(adicional.preco).toFixed(2)}</span>
+            </div>
+            <div class="item-acoes">
+                <button onclick="editarAdicional('${adicional.id}')" class="btn-editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="removerAdicional('${adicional.id}')" class="btn-remover">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+                lista.appendChild(item);
+            });
+        }
+
+        async function adicionarAdicional(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nomeAdicional').value;
+            const preco = parseFloat(document.getElementById('precoAdicional').value);
+
+            const id = 'adicional_' + Date.now();
+            await salvarDocumento('adicionais', id, { nome, preco: Number(preco) });
+
+            document.getElementById('nomeAdicional').value = '';
+            document.getElementById('precoAdicional').value = '';
+            alert('Adicional adicionado com sucesso!');
+        }
+
+        async function removerAdicional(id) {
+            if (confirm('Tem certeza que deseja remover este adicional?')) {
+                await deletarDocumento('adicionais', id);
+            }
+        }
+
+        async function editarAdicional(id) {
+            const adicional = adicionais.find(a => a.id === id);
+            if (!adicional) return;
+
+            const novoNome = prompt('Novo nome:', adicional.nome);
+            if (novoNome === null) return;
+
+            const novoPreco = prompt('Novo preço:', adicional.preco);
+            if (novoPreco === null) return;
+
+            const precoNumero = parseFloat(novoPreco);
+            if (isNaN(precoNumero) || precoNumero < 0) {
+                alert('Preço inválido!');
+                return;
+            }
+
+            await salvarDocumento('adicionais', id, { nome: novoNome, preco: precoNumero });
+            alert('Adicional atualizado com sucesso!');
+        }
+
+        // ============================================
+        // SABORES
+        // ============================================
+        function carregarSabores() {
+            const lista = document.getElementById('listaSaboresAdmin');
+            lista.innerHTML = '';
+
+            sabores.forEach(sabor => {
+                const item = document.createElement('div');
+                item.className = 'item-adicional';
+                item.innerHTML = `
+            <div class="item-info">
+                <strong>${sabor.nome}</strong>
+                <span>${Number(sabor.preco) > 0 ? '+ R$ ' + Number(sabor.preco).toFixed(2) : 'Sem acréscimo'}</span>
+            </div>
+            <div class="item-acoes">
+                <button onclick="editarSabor('${sabor.id}')" class="btn-editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="removerSabor('${sabor.id}')" class="btn-remover">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+                lista.appendChild(item);
+            });
+        }
+
+        async function adicionarSabor(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nomeSabor').value;
+            const preco = parseFloat(document.getElementById('precoSabor').value) || 0;
+
+            const id = 'sabor_' + Date.now();
+            await salvarDocumento('sabores', id, { nome, preco: Number(preco) });
+
+            document.getElementById('nomeSabor').value = '';
+            document.getElementById('precoSabor').value = '0';
+            alert('Sabor adicionado com sucesso!');
+        }
+
+        async function removerSabor(id) {
+            if (confirm('Tem certeza que deseja remover este sabor?')) {
+                await deletarDocumento('sabores', id);
+            }
+        }
+
+        async function editarSabor(id) {
+            const sabor = sabores.find(s => s.id === id);
+            if (!sabor) return;
+
+            const novoNome = prompt('Novo nome:', sabor.nome);
+            if (novoNome === null) return;
+
+            const novoPreco = prompt('Novo acréscimo:', sabor.preco);
+            if (novoPreco === null) return;
+
+            const precoNumero = parseFloat(novoPreco);
+            if (isNaN(precoNumero) || precoNumero < 0) {
+                alert('Preço inválido!');
+                return;
+            }
+
+            await salvarDocumento('sabores', id, { nome: novoNome, preco: precoNumero });
+            alert('Sabor atualizado com sucesso!');
+        }
+
+        // ============================================
+        // HAMBURGUERES
+        // ============================================
+        function carregarHamburgueres() {
+            const lista = document.getElementById('listaHamburgueresAdmin');
+            lista.innerHTML = '';
+
+            hamburgueres.forEach(hamburguer => {
+                const item = document.createElement('div');
+                item.className = 'item-adicional';
+                item.innerHTML = `
+            <div class="item-info">
+                <strong>${hamburguer.nome}</strong>
+                <span>R$ ${Number(hamburguer.preco).toFixed(2)}</span>
+            </div>
+            <div class="item-acoes">
+                <button onclick="editarHamburguer('${hamburguer.id}')" class="btn-editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+        `;
+                lista.appendChild(item);
+            });
+        }
+
+        async function editarHamburguer(id) {
+            const hamburguer = hamburgueres.find(h => h.id === id);
+            if (!hamburguer) return;
+
+            const novoPreco = prompt(`Novo preço para ${hamburguer.nome}:`, hamburguer.preco);
+            if (novoPreco === null) return;
+
+            const precoNumero = parseFloat(novoPreco);
+            if (isNaN(precoNumero) || precoNumero < 0) {
+                alert('Preço inválido!');
+                return;
+            }
+
+            await salvarDocumento('hamburgueres', id, {
+                nome: hamburguer.nome,
+                preco: precoNumero,
+                categoria: hamburguer.categoria || 'artesanais',
+                descricao: hamburguer.descricao || '',
+                imagem: hamburguer.imagem || ''
+            });
+            alert('Preço atualizado com sucesso! O cliente verá em tempo real!');
+        }
+
+        // ============================================
+        // BAIRROS
+        // ============================================
+        function carregarBairros() {
+            const lista = document.getElementById('listaBairrosAdmin');
+            lista.innerHTML = '';
+
+            const bairrosOrdenados = [...bairros].sort((a, b) => a.nome.localeCompare(b.nome));
+
+            bairrosOrdenados.forEach(bairro => {
+                const item = document.createElement('div');
+                item.className = 'item-adicional';
+                item.innerHTML = `
+            <div class="item-info">
+                <strong>${bairro.nome}</strong>
+                <span>R$ ${Number(bairro.taxa).toFixed(2)}</span>
+            </div>
+            <div class="item-acoes">
+                <button onclick="editarBairro('${bairro.id}')" class="btn-editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="removerBairro('${bairro.id}')" class="btn-remover">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+                lista.appendChild(item);
+            });
+        }
+
+        async function adicionarBairro(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nomeBairro').value;
+            const taxa = parseFloat(document.getElementById('taxaBairro').value);
+
+            const id = 'bairro_' + Date.now();
+            await salvarDocumento('bairros', id, { nome, taxa: Number(taxa) });
+
+            document.getElementById('nomeBairro').value = '';
+            document.getElementById('taxaBairro').value = '';
+            alert('Bairro adicionado com sucesso!');
+        }
+
+        async function removerBairro(id) {
+            if (confirm('Tem certeza que deseja remover este bairro?')) {
+                await deletarDocumento('bairros', id);
+            }
+        }
+
+        async function editarBairro(id) {
+            const bairro = bairros.find(b => b.id === id);
+            if (!bairro) return;
+
+            const novoNome = prompt('Novo nome:', bairro.nome);
+            if (novoNome === null) return;
+
+            const novaTaxa = prompt('Nova taxa:', bairro.taxa);
+            if (novaTaxa === null) return;
+
+            const taxaNumero = parseFloat(novaTaxa);
+            if (isNaN(taxaNumero) || taxaNumero < 0) {
+                alert('Taxa inválida!');
+                return;
+            }
+
+            await salvarDocumento('bairros', id, { nome: novoNome, taxa: taxaNumero });
+            alert('Bairro atualizado com sucesso!');
+        }
+
+        // ============================================
+        // CONFIGURAÇÕES
+        // ============================================
+        async function salvarHorario(event) {
+            event.preventDefault();
+            const abertura = document.getElementById('horaAbertura').value;
+            const fechamento = document.getElementById('horaFechamento').value;
+
+            await salvarDocumento('config', 'geral', {
+                ...config,
+                horarioAbertura: abertura,
+                horarioFechamento: fechamento
+            });
+            alert('Horário salvo! O status da loja atualizará automaticamente.');
+        }
+
+        async function salvarWhatsApp(event) {
+            event.preventDefault();
+            const numero = document.getElementById('numeroWhatsApp').value;
+
+            await salvarDocumento('config', 'geral', {
+                ...config,
+                whatsapp: numero
+            });
+            alert('WhatsApp salvo! Os pedidos irão para este número.');
+        }
+
+        // ============================================
+        // NAVEGAÇÃO
+        // ============================================
+        function mostrarSecao(secao) {
+            document.querySelectorAll('.secao-admin').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+
+            document.getElementById('secao' + secao.charAt(0).toUpperCase() + secao.slice(1)).style.display = 'block';
+            event.target.closest('.menu-item').classList.add('active');
+        }
+
+        // ============================================
+        // TORNAR FUNÇÕES GLOBAIS
+        // ============================================
+        window.fazerLogin = fazerLogin;
+        window.fazerLogout = fazerLogout;
+        window.toggleSenha = toggleSenha;
+        window.mostrarSecao = mostrarSecao;
+        window.adicionarAdicional = adicionarAdicional;
+        window.removerAdicional = removerAdicional;
+        window.editarAdicional = editarAdicional;
+        window.adicionarSabor = adicionarSabor;
+        window.removerSabor = removerSabor;
+        window.editarSabor = editarSabor;
+        window.editarHamburguer = editarHamburguer;
+        window.adicionarBairro = adicionarBairro;
+        window.removerBairro = removerBairro;
+        window.editarBairro = editarBairro;
+        window.salvarHorario = salvarHorario;
+        window.salvarWhatsApp = salvarWhatsApp;
+    </script>
+</body>
+
+</html>

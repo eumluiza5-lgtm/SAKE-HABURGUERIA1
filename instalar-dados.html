@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalar Dados - SAKE Hamburgueria</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .box {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #ff6b00;
+            margin-bottom: 10px;
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 20px;
+            background: #0f3460;
+            border-radius: 10px;
+            min-height: 150px;
+            text-align: left;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .sucesso {
+            color: #4ecca3;
+        }
+
+        .erro {
+            color: #ff6b6b;
+        }
+
+        .loading {
+            color: #ffd93d;
+        }
+
+        .info {
+            color: #a8d8ea;
+        }
+
+        .final {
+            background: #4ecca3;
+            color: #1a1a2e;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>🍔 SAKE - Instalação Firebase</h1>
+        <p>Instalando todos os dados no banco de dados...</p>
+        <div id="status">
+            <span class="loading">⏳ Iniciando conexão com Firebase...</span>
+        </div>
+    </div>
+
+    <script type="module">
+        // ============================================
+        // 🔥 SUAS CREDENCIAIS DO FIREBASE
+        // ============================================
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAvtQ4C67evZpvZrEO-8RQZnA4_gKr4d6M",
+            authDomain: "sake-hamburgueria.firebaseapp.com",
+            projectId: "sake-hamburgueria",
+            storageBucket: "sake-hamburgueria.firebasestorage.app",
+            messagingSenderId: "857134657785",
+            appId: "1:857134657785:web:270bd819cdf5f71de73228"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ============================================
+        // DADOS DA HAMBURGUERIA SAKE
+        // ============================================
+
+        const adicionais = [
+            { id: 'adicional_1', nome: 'Carne Extra', preco: 5.00 },
+            { id: 'adicional_2', nome: 'Queijo Extra', preco: 3.00 },
+            { id: 'adicional_3', nome: 'Bacon', preco: 4.00 },
+            { id: 'adicional_4', nome: 'Ovo', preco: 2.00 },
+            { id: 'adicional_5', nome: 'Molho Caseiro', preco: 1.50 },
+            { id: 'adicional_6', nome: 'Geleia de Uva', preco: 2.50 }
+        ];
+
+        const sabores = [
+            { id: 'sabor_1', nome: 'Coca-Cola', preco: 0 },
+            { id: 'sabor_2', nome: 'Guaraná', preco: 0 },
+            { id: 'sabor_3', nome: 'Fanta Laranja', preco: 0 },
+            { id: 'sabor_4', nome: 'Fanta Uva', preco: 0 },
+            { id: 'sabor_5', nome: 'Sprite', preco: 0 },
+            { id: 'sabor_6', nome: 'Coca-Cola Zero', preco: 0 }
+        ];
+
+        const hamburgueres = [
+            // ARTESANAIS
+            { id: 'ham_1', nome: 'California', preco: 16.00, categoria: 'artesanais', descricao: 'Pao macio de Hambúrguer, Suculento Blend de 180 Gr, exclusivo creme de queijo Golda SAKE ou Cheddar inglês e nossa deliciosa cebola caramelizada no shoyu', imagem: 'imgcalifornia.jpeg' },
+            { id: 'ham_2', nome: 'Vixe Maria', preco: 17.00, categoria: 'artesanais', descricao: 'Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela coberto no blend, cheddar inglês, exclusivo creme de queijo Golda SAKE, cebola vaporizada no molho especial.', imagem: '' },
+            { id: 'ham_3', nome: 'Corra Linda', preco: 19.00, categoria: 'artesanais', descricao: 'Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela coberto no blend, finalizado na geleia de uva da casa e cebola vaporizada no molho especial.', imagem: 'imgcorra.jpeg' },
+            { id: 'ham_4', nome: 'Londres', preco: 24.00, categoria: 'artesanais', descricao: 'Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Prato coberto no blend, exclusivo creme de queijo Golda SAKE, Pedaços de Bacon Crocante e finalizada na geleia de uva exclusiva da casa.', imagem: '' },
+            { id: 'ham_5', nome: 'Texas', preco: 28.00, categoria: 'artesanais', descricao: 'Pao macio de Hambúrguer, 2 Suculento Blenda de 180 Gr, exclusivo creme de queijo Golda SAKE ou Cheddar inglês e nossa deliciosa cebola caramelizada no shoyu.', imagem: 'imgtexas.jpeg' },
+            { id: 'ham_6', nome: 'Abestado', preco: 20.00, categoria: 'artesanais', descricao: 'Pão Macio de hamburguer, Suculento, blend de 180 gr, mussarela derretida na Brasa, calabresa assada, delicioso barbecue e cebola caramelizada, Salada (Alface e Tomate)', imagem: 'imgabestado.jpeg' },
+            { id: 'ham_7', nome: 'Sustança', preco: 20.00, categoria: 'artesanais', descricao: 'Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela coberto no blend, exclusivo creme de queijo Golda SAKE, Pedaços de Bacon Crocante, finalizada no Molho Barbecue e cebola valorizada', imagem: 'imgsustança.jpeg' },
+            { id: 'ham_8', nome: 'Nebraska', preco: 18.00, categoria: 'artesanais', descricao: 'Pao macio de Hambúrguer, Suculento Blenda de 180 Gr, exclusivo creme de queijo Golda SAKE ou Cheddar inglês, Bacon crocante em pedacos e nossa deliciosa cebola caramelizada no shoyu.', imagem: 'imgnebraska.jpeg' },
+            { id: 'ham_9', nome: 'Balaio de Gato', preco: 24.00, categoria: 'artesanais', descricao: 'Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela coberto no blend, exclusivo creme de queijo Golda SAKE, Pedaços de Bacon Crocante, finalizada na geleia de abacaxi com pimenta e cebola vaporizada com molho especial.', imagem: 'imgbalaiogato.jpeg' },
+            { id: 'ham_10', nome: 'Florida', preco: 34.00, categoria: 'artesanais', descricao: 'Pao macio de Hambúrguer, 2 Suculento Blenda de 180 Gr, Mussarela derretida na brasa e cheddar inglês, bacon crocante em pedacos.em.dobro, Finalizado no Molho Barbecue e nossa deliciosa cebola caramelizada no shoyu.', imagem: 'imgflorida.jpeg' },
+            { id: 'ham_11', nome: 'São Francisco', preco: 33.00, categoria: 'artesanais', descricao: 'Pao macio de Hambúrguer, 2 Suculento Blenda de 180 Gr, Mussarela derretida na brasa, bacon crocante em pedacos.em.dobro e nossa deliciosa cebola caramelizada no shoyu.', imagem: 'imgsaofrancisco.jpeg' },
+            { id: 'ham_12', nome: 'Muito Doido', preco: 37.00, categoria: 'artesanais', descricao: 'Pao macio de hamburguer, 2x Suculento blend de 180gr, 2x cheddar inglês derretido, golda sake cremosa, bacon crocante, finalizado no barbecue, cebola caramelizada, salada (tomate e alface).', imagem: 'imgmuitodoido.jpeg' },
+
+            // LINHA X
+            { id: 'ham_13', nome: 'X-Burger Saker', preco: 15.00, categoria: 'linha_x', descricao: 'Pão de Hambúrguer, Blend 180 gr assado na brasa, Queijo e Salada.', imagem: 'imgxburguersake.jpeg' },
+            { id: 'ham_14', nome: 'X-egg sake', preco: 17.00, categoria: 'linha_x', descricao: 'Pão Macio de Hambúrguer, Blend 180 gr assado na brasa, Queijo, ovo, Presunto e Salada.', imagem: '' },
+            { id: 'ham_15', nome: 'X-Tudo sake', preco: 23.00, categoria: 'linha_x', descricao: 'Pão Macio de Hambúrguer, Blend 180 gr assado na brasa, Queijo, ovo, Presunto, bacon e Salada', imagem: 'imgxtudosake.jpeg' },
+            { id: 'ham_16', nome: 'Turbo XSake', preco: 24.00, categoria: 'linha_x', descricao: 'Pão Macio de Hambúrguer, Blend 180 gr assado na brasa, Queijo, ovo, Presunto, calabresa e bacon e Salada.', imagem: '' },
+
+            // COMBOS
+            { id: 'ham_17', nome: 'Combo 1 (2nebraskas)', preco: 59.00, categoria: 'combos', descricao: '2 Nebraska + Batata 300 gr + Refri litro Guarana', imagem: '' },
+            { id: 'ham_18', nome: 'Combo 2 (2 balaio de gato)', preco: 60.00, categoria: 'combos', descricao: '2 Balaio de Gato + Batata 300 gr + Refri litro Guarana', imagem: 'imgcombo2.jpeg' },
+            { id: 'ham_19', nome: 'Combo 3 (2 Califórnia)', preco: 49.00, categoria: 'combos', descricao: '2 Califórnia + Batata 300 gr + Refri Litro Guarana', imagem: 'imgcombo3.jpeg' },
+            { id: 'ham_20', nome: 'Combo 4 (1 nebraska)', preco: 33.00, categoria: 'combos', descricao: '1 nebraska + Batata 150 gr + Refri lata guarana.', imagem: '' },
+            { id: 'ham_21', nome: 'Combo 5 (1 balaio de gato)', preco: 34.00, categoria: 'combos', descricao: '1 Balaio de Gato + Batata 150 gr + Refri lata guarana', imagem: 'imgcombo5.jpeg' },
+            { id: 'ham_22', nome: 'Combo 6 (1 california)', preco: 28.00, categoria: 'combos', descricao: '1 California + Batata de 150 gr + Refri lata guarana', imagem: 'imgcombo6.jpeg' },
+
+            // BEBIDAS
+            { id: 'ham_23', nome: 'Refri-Lata', preco: 7.00, categoria: 'bebidas', descricao: 'Escolha o sabor', imagem: 'imgcocan.webp' },
+            { id: 'ham_24', nome: 'Refrigerante 1litro', preco: 9.00, categoria: 'bebidas', descricao: 'Refrigerante de 1 litro. Escolha o sabor.', imagem: 'imgrefri1lt.jpeg' },
+
+            // BATATAS
+            { id: 'ham_25', nome: 'Batata frita pequena 150g', preco: 10.00, categoria: 'batatas', descricao: 'Porção de 150g de batata frita crocante', imagem: 'imgbatatapequena.jpg' },
+            { id: 'ham_26', nome: 'Batata frita grande 300g', preco: 15.00, categoria: 'batatas', descricao: 'Porção de 300g de batata frita crocante', imagem: 'imgbatatagrande.jpg' }
+        ];
+
+        const bairros = [
+            { id: 'bairro_1', nome: 'Acarape', taxa: 4.00 },
+            { id: 'bairro_2', nome: 'Água Mineral', taxa: 8.00 },
+            { id: 'bairro_3', nome: 'Alto Alegre', taxa: 9.00 },
+            { id: 'bairro_4', nome: 'Aeroporto', taxa: 7.00 },
+            { id: 'bairro_5', nome: 'Bom Jesus', taxa: 9.00 },
+            { id: 'bairro_6', nome: 'Buenos Aires', taxa: 9.00 },
+            { id: 'bairro_7', nome: 'Cabral', taxa: 8.00 },
+            { id: 'bairro_8', nome: 'Centro', taxa: 9.00 },
+            { id: 'bairro_9', nome: 'Cristo Rei', taxa: 15.00 },
+            { id: 'bairro_10', nome: 'Fátima', taxa: 15.00 },
+            { id: 'bairro_11', nome: 'Frei Serafim', taxa: 10.00 },
+            { id: 'bairro_12', nome: 'Ilhotas', taxa: 10.00 },
+            { id: 'bairro_13', nome: 'Ininga', taxa: 15.00 },
+            { id: 'bairro_14', nome: 'Itaperu', taxa: 7.00 },
+            { id: 'bairro_15', nome: 'Jóquei', taxa: 15.00 },
+            { id: 'bairro_16', nome: 'Macaúba', taxa: 14.00 },
+            { id: 'bairro_17', nome: 'Mafrense', taxa: 9.00 },
+            { id: 'bairro_18', nome: 'Mafuá', taxa: 7.00 },
+            { id: 'bairro_19', nome: 'Matinha', taxa: 5.00 },
+            { id: 'bairro_20', nome: 'Matadouro', taxa: 5.00 },
+            { id: 'bairro_21', nome: 'Marquês', taxa: 7.00 },
+            { id: 'bairro_22', nome: 'Memorare', taxa: 9.00 },
+            { id: 'bairro_23', nome: 'Mocambinho', taxa: 10.00 },
+            { id: 'bairro_24', nome: 'Morro da Esperança', taxa: 8.00 },
+            { id: 'bairro_25', nome: 'Nova Brasília', taxa: 7.00 },
+            { id: 'bairro_26', nome: 'Nossa Senhora das Graças', taxa: 11.00 },
+            { id: 'bairro_27', nome: 'Parque Alvorada', taxa: 5.00 },
+            { id: 'bairro_28', nome: 'Pirajá', taxa: 5.00 },
+            { id: 'bairro_29', nome: 'Piçarra', taxa: 12.00 },
+            { id: 'bairro_30', nome: 'Poti Velho', taxa: 9.00 },
+            { id: 'bairro_31', nome: 'Porenquanto', taxa: 9.00 },
+            { id: 'bairro_32', nome: 'Primavera', taxa: 7.00 },
+            { id: 'bairro_33', nome: 'Real Copagri', taxa: 9.00 },
+            { id: 'bairro_34', nome: 'São Joaquim', taxa: 5.00 },
+            { id: 'bairro_35', nome: 'São Pedro', taxa: 14.00 },
+            { id: 'bairro_36', nome: 'Vila Operária', taxa: 6.00 }
+        ];
+
+        const config = {
+            horarioAbertura: '18:00',
+            horarioFechamento: '23:00',
+            whatsapp: '5586998233667'
+        };
+
+        // ============================================
+        // INSTALAÇÃO AUTOMÁTICA
+        // ============================================
+
+        const statusDiv = document.getElementById('status');
+        let log = '';
+
+        function addLog(mensagem, tipo = 'info') {
+            const cor = tipo === 'sucesso' ? '#4ecca3' : tipo === 'erro' ? '#ff6b6b' : '#a8d8ea';
+            const icone = tipo === 'sucesso' ? '✅' : tipo === 'erro' ? '❌' : '⏳';
+            log += `<div style="color: ${cor}; margin: 5px 0;">${icone} ${mensagem}</div>`;
+            statusDiv.innerHTML = log;
+        }
+
+        async function instalar() {
+            try {
+                addLog('Conectando ao Firebase...', 'info');
+
+                // 1. Adicionais
+                addLog('Instalando adicionais...', 'info');
+                for (const item of adicionais) {
+                    await setDoc(doc(db, 'adicionais', item.id), {
+                        nome: item.nome,
+                        preco: item.preco
+                    });
+                }
+                addLog('6 adicionais instalados', 'sucesso');
+
+                // 2. Sabores
+                addLog('Instalando sabores...', 'info');
+                for (const item of sabores) {
+                    await setDoc(doc(db, 'sabores', item.id), {
+                        nome: item.nome,
+                        preco: item.preco
+                    });
+                }
+                addLog('6 sabores instalados', 'sucesso');
+
+                // 3. Hambúrgueres
+                addLog('Instalando hambúrgueres...', 'info');
+                for (const item of hamburgueres) {
+                    await setDoc(doc(db, 'hamburgueres', item.id), {
+                        nome: item.nome,
+                        preco: item.preco,
+                        categoria: item.categoria,
+                        descricao: item.descricao,
+                        imagem: item.imagem
+                    });
+                }
+                addLog('26 hambúrgueres instalados', 'sucesso');
+
+                // 4. Bairros
+                addLog('Instalando bairros...', 'info');
+                for (const item of bairros) {
+                    await setDoc(doc(db, 'bairros', item.id), {
+                        nome: item.nome,
+                        taxa: item.taxa
+                    });
+                }
+                addLog('36 bairros instalados', 'sucesso');
+
+                // 5. Configurações
+                addLog('Instalando configurações...', 'info');
+                await setDoc(doc(db, 'config', 'geral'), config);
+                addLog('Configurações instaladas', 'sucesso');
+
+                // FIM
+                addLog('', 'info');
+                statusDiv.innerHTML += `
+                    <div class="final">
+                        🎉 TUDO PRONTO!<br>
+                        Seu banco de dados está configurado.<br>
+                        Agora use os arquivos firebase-config.js, script.js e admin.html
+                    </div>
+                `;
+
+            } catch (erro) {
+                addLog(`ERRO: ${erro.message}`, 'erro');
+                console.error(erro);
+            }
+        }
+
+        // Iniciar instalação
+        instalar();
+    </script>
+</body>
+
+</html>

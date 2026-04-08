@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKE - Hamburgueria Artesanal</title>
+
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <!-- Logo maior e mais visível -->
+                <img src="imglogosake.jpeg" alt="SAKE Hamburgueria" class="logo-img">
+
+                <div class="logo">
+                    <i class="fas fa-hamburger"></i>
+                    <h1>SAKE</h1>
+                </div>
+                <p class="subtitulo">
+                    Hamburgueria Artesanal
+                </p>
+                <p class="descricao-header">
+                    R. Alberoni Lemos, 282 - Acarape, Teresina - PI, 64003-780, Brasil
+                </p>
+                <p class="descricao-header">
+                    Entrega 20 - 60min. Pedido mínimo R$ 15,00
+            </div>
+        </div>
+    </header>
+
+
+    <div class="status-loja" id="statusLoja">
+        <span class="indicador"></span>
+        <span class="texto">Verificando horário...</span>
+    </div>
+
+    <!-- MENU DE HAMBURGUERES -->
+    <main class="container">
+
+        <section class="secao-cardapio">
+            <h2 class="titulo-secao">
+
+            </h2>
+
+            <div class="grid-hamburgueres">
+
+                <!-- ARTESANAIS -->
+                <h2 class="titulo-secao">
+                    <i class="fas fa-utensils"></i>
+                    Artesanais
+                </h2>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcalifornia.jpeg" alt="California">
+                    </div>
+                    <div class="info">
+                        <h3>California</h3>
+                        <p class="descricao">Pao macio de Hambúrguer, Suculento Blend de 180 Gr, exclusivo creme de
+                            queijo Golda SAKE ou Cheddar inglês e nossa deliciosa cebola caramelizada no shoyu</p>
+                        <p class="preco">R$ 16,00</p>
+                        <button onclick="abrirModal('California', 16, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="" alt="Vixe Maria">
+                    </div>
+                    <div class="info">
+                        <h3>Vixe Maria</h3>
+                        <p class="descricao">Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela
+                            coberto no blend, cheddar inglês, exclusivo creme de queijo Golda SAKE, cebola vaporizada no
+                            molho especial.</p>
+                        <p class="preco">R$ 17,00</p>
+                        <button onclick="abrirModal('Vixe Maria', 17, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcorra.jpeg" alt="Corra Linda">
+                    </div>
+                    <div class="info">
+                        <h3>Corra Linda</h3>
+                        <p class="descricao">Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela
+                            coberto no blend, finalizado na geleia de uva da casa e cebola vaporizada no molho especial.
+                        </p>
+                        <p class="preco">R$ 19,00</p>
+                        <button onclick="abrirModal('Corra Linda', 19, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="" alt="Londres">
+                    </div>
+                    <div class="info">
+                        <h3>Londres</h3>
+                        <p class="descricao">Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Prato coberto
+                            no blend, exclusivo creme de queijo Golda SAKE, Pedaços de Bacon Crocante e finalizada na
+                            geleia de uva exclusiva da casa.</p>
+                        <p class="preco">R$ 24,00</p>
+                        <button onclick="abrirModal('Londres', 24, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgtexas.jpeg" alt="Texas">
+                    </div>
+                    <div class="info">
+                        <h3>Texas</h3>
+                        <p class="descricao">Pao macio de Hambúrguer, 2 Suculento Blenda de 180 Gr, exclusivo creme de
+                            queijo Golda SAKE ou Cheddar inglês e nossa deliciosa cebola caramelizada no shoyu.</p>
+                        <p class="preco">R$ 28,00</p>
+                        <button onclick="abrirModal('Texas', 28, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgabestado.jpeg" alt="Abestado">
+                    </div>
+                    <div class="info">
+                        <h3>Abestado</h3>
+                        <p class="descricao">Pão Macio de hamburguer, Suculento, blend de 180 gr, mussarela derretida na
+                            Brasa, calabresa assada, delicioso barbecue e cebola caramelizada, Salada (Alface e Tomate)
+                        </p>
+                        <p class="preco">R$ 20,00</p>
+                        <button onclick="abrirModal('Abestado', 20, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgsustança.jpeg" alt="Sustança">
+                    </div>
+                    <div class="info">
+                        <h3>Sustança</h3>
+                        <p class="descricao">Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela
+                            coberto no blend, exclusivo creme de queijo Golda SAKE, Pedaços de Bacon Crocante,
+                            finalizada no Molho Barbecue e cebola valorizada</p>
+                        <p class="preco">R$ 20,00</p>
+                        <button onclick="abrirModal('Sustança', 20, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgnebraska.jpeg" alt="Nebraska">
+                    </div>
+                    <div class="info">
+                        <h3>Nebraska</h3>
+                        <p class="descricao">Pao macio de Hambúrguer, Suculento Blenda de 180 Gr, exclusivo creme de
+                            queijo Golda SAKE ou Cheddar inglês, Bacon crocante em pedacos e nossa deliciosa cebola
+                            caramelizada no shoyu.</p>
+                        <p class="preco">R$ 18,00</p>
+                        <button onclick="abrirModal('Nebraska', 18, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgbalaiogato.jpeg" alt="Balaio de Gato">
+                    </div>
+                    <div class="info">
+                        <h3>Balaio de Gato</h3>
+                        <p class="descricao">Pao macio de hamburguer, Suculento Blenda de 180 Gr, Queijo Mussarela
+                            coberto no blend, exclusivo creme de queijo Golda SAKE, Pedaços de Bacon Crocante,
+                            finalizada na geleia de abacaxi com pimenta e cebola vaporizada com molho especial.</p>
+                        <p class="preco">R$ 24,00</p>
+                        <button onclick="abrirModal('Balaio de Gato', 24, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgflorida.jpeg" alt="Florida">
+                    </div>
+                    <div class="info">
+                        <h3>Florida</h3>
+                        <p class="descricao">Pao macio de Hambúrguer, 2 Suculento Blenda de 180 Gr, Mussarela derretida
+                            na brasa e cheddar inglês, bacon crocante em pedacos.em.dobro, Finalizado no Molho Barbecue
+                            e nossa deliciosa cebola caramelizada no shoyu.</p>
+                        <p class="preco">R$ 34,00</p>
+                        <button onclick="abrirModal('Florida', 34, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgsaofrancisco.jpeg" alt="São Francisco">
+                    </div>
+                    <div class="info">
+                        <h3>São Francisco</h3>
+                        <p class="descricao">Pao macio de Hambúrguer, 2 Suculento Blenda de 180 Gr, Mussarela derretida
+                            na brasa, bacon crocante em pedacos.em.dobro e nossa deliciosa cebola caramelizada no shoyu.
+                        </p>
+                        <p class="preco">R$ 33,00</p>
+                        <button onclick="abrirModal('São Francisco', 33, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgmuitodoido.jpeg" alt="Muito Doido">
+                    </div>
+                    <div class="info">
+                        <h3>Muito Doido</h3>
+                        <p class="descricao">Pao macio de hamburguer, 2x Suculento blend de 180gr, 2x cheddar inglês
+                            derretido, golda sake cremosa, bacon crocante, finalizado no barbecue, cebola caramelizada,
+                            salada (tomate e alface).</p>
+                        <p class="preco">R$ 37,00</p>
+                        <button onclick="abrirModal('Muito Doido', 37, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LINHA X -->
+                <h2 class="titulo-secao">
+                    <i class="fas fa-utensils"></i>
+                    LINHA X
+                </h2>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgxburguersake.jpeg" alt="X-Burger saker">
+                    </div>
+                    <div class="info">
+                        <h3>X-Burger Saker</h3>
+                        <p class="descricao">Pão de Hambúrguer, Blend 180 gr assado na brasa, Queijo e Salada.</p>
+                        <p class="preco">R$ 15,00</p>
+                        <button onclick="abrirModal('X-Burger Saker', 15, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="" alt="X-egg sake">
+                    </div>
+                    <div class="info">
+                        <h3>X-egg sake</h3>
+                        <p class="descricao">Pão Macio de Hambúrguer, Blend 180 gr assado na brasa, Queijo, ovo,
+                            Presunto e Salada.</p>
+                        <p class="preco">R$ 17,00</p>
+                        <button onclick="abrirModal('X-egg sake', 17, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgxtudosake.jpeg" alt="X-Tudo sake">
+                    </div>
+                    <div class="info">
+                        <h3>X-Tudo sake</h3>
+                        <p class="descricao">Pão Macio de Hambúrguer, Blend 180 gr assado na brasa, Queijo, ovo,
+                            Presunto, bacon e Salada</p>
+                        <p class="preco">R$ 23,00</p>
+                        <button onclick="abrirModal('X-Tudo sake', 23, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="" alt="Turbo XSake">
+                    </div>
+                    <div class="info">
+                        <h3>Turbo XSake</h3>
+                        <p class="descricao">Pão Macio de Hambúrguer, Blend 180 gr assado na brasa, Queijo, ovo,
+                            Presunto, calabresa e bacon e Salada.</p>
+                        <p class="preco">R$ 24,00</p>
+                        <button onclick="abrirModal('Turbo XSake', 24, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- COMBOS -->
+                <h2 class="titulo-secao">
+                    <i class="fas fa-utensils"></i>
+                    Combos
+                </h2>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="" alt="Combo 1 (2nebraskas)">
+                    </div>
+                    <div class="info">
+                        <h3>Combo 1 (2nebraskas)</h3>
+                        <p class="descricao">2 Nebraska + Batata 300 gr + Refri litro Guarana</p>
+                        <p class="preco">R$ 59,00</p>
+                        <button onclick="abrirModal('Combo 1 (2nebraskas)', 59, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcombo2.jpeg" alt="Combo 2 (2 balaio de gato)">
+                    </div>
+                    <div class="info">
+                        <h3>Combo 2 (2 balaio de gato)</h3>
+                        <p class="descricao">2 Balaio de Gato + Batata 300 gr + Refri litro Guarana</p>
+                        <p class="preco">R$ 60,00</p>
+                        <button onclick="abrirModal('Combo 2 (2 balaio de gato)', 60, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcombo3.jpeg" alt="Combo 3 (2 Califórnia)">
+                    </div>
+                    <div class="info">
+                        <h3>Combo 3 (2 Califórnia)</h3>
+                        <p class="descricao">2 Califórnia + Batata 300 gr + Refri Litro Guarana</p>
+                        <p class="preco">R$ 49,00</p>
+                        <button onclick="abrirModal('Combo 3 (2 Califórnia)', 49, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="" alt="Combo 4 (1 nebraska)">
+                    </div>
+                    <div class="info">
+                        <h3>Combo 4 (1 nebraska)</h3>
+                        <p class="descricao">1 nebraska + Batata 150 gr + Refri lata guarana.</p>
+                        <p class="preco">R$ 33,00</p>
+                        <button onclick="abrirModal('Combo 4 (1 nebraska)', 33, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcombo5.jpeg" alt="Combo 5 (1 balaio de gato)">
+                    </div>
+                    <div class="info">
+                        <h3>Combo 5 (1 balaio de gato)</h3>
+                        <p class="descricao">1 Balaio de Gato + Batata 150 gr + Refri lata guarana</p>
+                        <p class="preco">R$ 34,00</p>
+                        <button onclick="abrirModal('Combo 5 (1 balaio de gato)', 34, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcombo6.jpeg" alt="Combo 6 (1 california)">
+                    </div>
+                    <div class="info">
+                        <h3>Combo 6 (1 california)</h3>
+                        <p class="descricao">1 California + Batata de 150 gr + Refri lata guarana</p>
+                        <p class="preco">R$ 28,00</p>
+                        <button onclick="abrirModal('Combo 6 (1 california)', 28, 'hamburguer')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BEBIDAS -->
+                <h2 class="titulo-secao">
+                    <i class="fas fa-utensils"></i>
+                    Bebidas
+                </h2>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgcocan.webp" alt="Refri-Lata">
+                    </div>
+                    <div class="info">
+                        <h3>Refri-Lata</h3>
+                        <p class="descricao">Escolha o sabor</p>
+                        <p class="preco">R$ 7,00</p>
+                        <button onclick="abrirModal('Refri-Lata', 7, 'refrigerante')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Escolher Sabor
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgrefri1lt.jpeg" alt="Refrigerante 1litro">
+                    </div>
+                    <div class="info">
+                        <h3>Refrigerante 1litro</h3>
+                        <p class="descricao">Refrigerante de 1 litro. Escolha o sabor.</p>
+                        <p class="preco">R$ 9,00</p>
+                        <button onclick="abrirModal('Refrigerante 1litro', 9, 'refrigerante')" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Escolher Sabor
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BATATA FRITA -->
+                <h2 class="titulo-secao">
+                    <i class="fas fa-utensils"></i>
+                    Batata Frita
+                </h2>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgbatatapequena.jpg" alt="Batata frita pequena 150g">
+                    </div>
+                    <div class="info">
+                        <h3>Batata frita pequena 150g</h3>
+                        <p class="descricao">Porção de 150g de batata frita crocante</p>
+                        <p class="preco" id="precoBatataPequena">R$ 10,00</p>
+                        <button onclick="adicionarDireto('Batata frita pequena 150g', 10)" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-hamburguer">
+                    <div class="img-container">
+                        <img src="imgbatatagrande.jpg" alt="Batata frita grande 300g">
+                    </div>
+                    <div class="info">
+                        <h3>Batata frita grande 300g</h3>
+                        <p class="descricao">Porção de 300g de batata frita crocante</p>
+                        <p class="preco" id="precoBatataGrande">R$ 15,00</p>
+                        <button onclick="adicionarDireto('Batata frita grande 300g', 15)" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE PERSONALIZAÇÃO -->
+    <div id="modalPersonalizar" class="modal">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h3 id="nomeHamburguer">Personalizar Hambúrguer</h3>
+                <button onclick="fecharModal()" class="btn-fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Seção de Sabores (aparece apenas para refrigerantes) -->
+                <div id="secaoSabores" style="display: none;">
+                    <h4><i class="fas fa-wine-bottle"></i> Escolha o Sabor:</h4>
+                    <div id="listaSabores" class="lista-sabores">
+                        <!-- Sabores carregados dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Seção de Adicionais (aparece apenas para hambúrgueres) -->
+                <div id="secaoAdicionais">
+                    <h4><i class="fas fa-plus-circle"></i> Adicionais Disponíveis:</h4>
+                    <div id="listaAdicionais" class="lista-adicionais">
+                        <!-- Adicionais carregados dinamicamente -->
+                    </div>
+                </div>
+
+                <div class="observacoes">
+                    <h4><i class="fas fa-comment"></i> Observações:</h4>
+                    <textarea id="observacoes" placeholder="Ex: Sem cebola, pão tostado..."></textarea>
+                </div>
+
+                <div class="resumo-pedido">
+                    <div class="total">
+                        <span>Total:</span>
+                        <span id="precoTotal">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="adicionarAoCarrinho()" class="btn-confirmar">
+                    <i class="fas fa-check"></i> Adicionar ao Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRINHO COM SCROLL -->
+    <div id="carrinho" class="carrinho">
+        <div class="carrinho-header">
+            <h3><i class="fas fa-shopping-bag"></i> Seu Pedido</h3>
+            <button onclick="fecharCarrinho()" class="btn-fechar-carrinho">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- ÁREA COM SCROLL PARA ITENS -->
+        <div id="itensCarrinho" class="itens-carrinho">
+            <!-- Itens adicionados dinamicamente -->
+        </div>
+
+        <div class="carrinho-footer">
+            <div class="total-carrinho">
+                <span>Subtotal:</span>
+                <span id="subtotalCarrinho">R$ 0,00</span>
+            </div>
+
+            <!-- TAXA DE ENTREGA -->
+            <div id="taxaEntregaContainer" class="taxa-entrega" style="display: none;">
+                <label>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Selecione seu bairro:
+                </label>
+                <select id="selectBairro" onchange="calcularTaxaEntrega()">
+                    <option value="">-- Escolha o bairro --</option>
+                    <option value="4.00">Acarape - R$ 4,00</option>
+                    <option value="8.00">Água Mineral - R$ 8,00</option>
+                    <option value="9.00">Alto Alegre - R$ 9,00</option>
+                    <option value="7.00">Aeroporto - R$ 7,00</option>
+                    <option value="9.00">Bom Jesus - R$ 9,00</option>
+                    <option value="9.00">Buenos Aires - R$ 9,00</option>
+                    <option value="8.00">Cabral - R$ 8,00</option>
+                    <option value="9.00">Centro - R$ 9,00</option>
+                    <option value="15.00">Cristo Rei - R$ 15,00</option>
+                    <option value="15.00">Fátima - R$ 15,00</option>
+                    <option value="10.00">Frei Serafim - R$ 10,00</option>
+                    <option value="10.00">Ilhotas - R$ 10,00</option>
+                    <option value="15.00">Ininga - R$ 15,00</option>
+                    <option value="7.00">Itaperu - R$ 7,00</option>
+                    <option value="15.00">Jóquei - R$ 15,00</option>
+                    <option value="14.00">Macaúba - R$ 14,00</option>
+                    <option value="9.00">Mafrense - R$ 9,00</option>
+                    <option value="7.00">Mafuá - R$ 7,00</option>
+                    <option value="5.00">Matinha - R$ 5,00</option>
+                    <option value="5.00">Matadouro - R$ 5,00</option>
+                    <option value="7.00">Marquês - R$ 7,00</option>
+                    <option value="9.00">Memorare - R$ 9,00</option>
+                    <option value="10.00">Mocambinho - R$ 10,00</option>
+                    <option value="8.00">Morro da Esperança - R$ 8,00</option>
+                    <option value="7.00">Nova Brasília - R$ 7,00</option>
+                    <option value="11.00">Nossa Senhora das Graças - R$ 11,00</option>
+                    <option value="5.00">Parque Alvorada - R$ 5,00</option>
+                    <option value="5.00">Pirajá - R$ 5,00</option>
+                    <option value="12.00">Piçarra - R$ 12,00</option>
+                    <option value="9.00">Poti Velho - R$ 9,00</option>
+                    <option value="9.00">Porenquanto - R$ 9,00</option>
+                    <option value="7.00">Primavera - R$ 7,00</option>
+                    <option value="9.00">Real Copagri - R$ 9,00</option>
+                    <option value="5.00">São Joaquim - R$ 5,00</option>
+                    <option value="14.00">São Pedro - R$ 14,00</option>
+                    <option value="6.00">Vila Operária - R$ 6,00</option>
+                </select>
+
+                <div class="info-taxa">
+                    <span>Taxa de entrega:</span>
+                    <strong id="valorTaxa">R$ 0,00</strong>
+                </div>
+            </div>
+
+            <div id="retiradaInfo" class="retirada-info" style="display: none;">
+                <div>
+                    <i class="fas fa-store"></i>
+                    <strong>Retirada no local</strong>
+                </div>
+                <p>Sem taxa de entrega. Você retira seu pedido na loja.</p>
+            </div>
+
+            <div class="total-com-taxa">
+                <span>TOTAL:</span>
+                <strong id="totalComTaxa">R$ 0,00</strong>
+            </div>
+
+            <div class="dados-cliente">
+                <select id="tipoEntrega" onchange="toggleTaxaEntrega()">
+                    <option value="retirada">Retirar no Local</option>
+                    <option value="entrega">Delivery (escolha o bairro 👆🏼)</option>
+                    <input type="text" id="nomeCliente" placeholder="Seu nome" required>
+                    <input type="tel" id="telefoneCliente" placeholder="Seu telefone" required>
+                </select>
+                <textarea id="enderecoCliente"
+                    placeholder="Endereço completo (se for delivery) - Nome da rua, número, ponto de referência"></textarea>
+            </div>
+
+            <button onclick="finalizarPedido()" class="btn-finalizar">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTÃO CARRINHO FLUTUANTE -->
+    <button onclick="abrirCarrinho()" class="btn-carrinho-flutuante" id="btnCarrinho">
+        <i class="fas fa-shopping-bag"></i>
+        <span id="contadorCarrinho">0</span>
+    </button>
+
+
+    <!-- FOOTER COM BOTÃO ADMIN DISCRETO -->
+    <footer class="footer-admin">
+        <div class="footer-info">
+            © 2024 SAKE - Todos os direitos reservados
+        </div>
+        <a href="admin.html" class="btn-admin-discreto" target="_blank">
+            <i class="fas fa-lock"></i> Área Restrita
+        </a>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
